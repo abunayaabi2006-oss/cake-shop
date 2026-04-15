@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>SweetBloom Bakery | Our Sweet Story & Masterclass</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #fff5f0 0%, #ffe8e0 100%);
+      color: #2c1810;
+      overflow-x: hidden;
+    }
+
+    /* ========== MULTI-PAGE SYSTEM ========== */
+    .page {
+      display: none;
+      animation: pageFadeIn 0.5s ease-out;
+    }
+    .page.active-page {
+      display: block;
+    }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========== COLORFUL NAVBAR ========== */
+    nav {
+      background: linear-gradient(135deg, #ff6b6b, #ff8e53, #ffb347);
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      flex-wrap: wrap;
+    }
+    .logo {
+      font-size: 26px;
+      font-weight: 800;
+      color: white;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: white;
+      transition: 0.25s;
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover, .nav-links a.active-nav {
+      border-bottom-color: #ffebc2;
+      color: #ffebc2;
+    }
+    .hamburger {
+      display: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: white;
+    }
+    @media (max-width: 820px) {
+      nav { padding: 14px 20px; }
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        right: -100%;
+        background: linear-gradient(135deg, #ff6b6b, #ff8e53);
+        flex-direction: column;
+        width: 70%;
+        height: calc(100vh - 70px);
+        padding: 35px 30px;
+        gap: 28px;
+        box-shadow: -10px 0 40px rgba(0,0,0,0.2);
+        transition: 0.3s;
+        border-radius: 28px 0 0 28px;
+        z-index: 999;
+      }
+      .nav-links.show { right: 0; }
+      .hamburger { display: block; }
+    }
+
+    /* ========== HERO SECTION ========== */
+    .hero {
+      background: linear-gradient(125deg, #fff0e6, #ffe0d0);
+      padding: 100px 30px;
+      min-height: 90vh;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 50px;
+    }
+    .hero-text { flex: 1; }
+    .hero-text h1 {
+      font-size: 3.8rem;
+      background: linear-gradient(135deg, #ff6b6b, #ffb347);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      line-height: 1.2;
+    }
+    .hero-text p {
+      font-size: 1.2rem;
+      margin: 25px 0;
+      color: #5a3a2e;
+    }
+    .hero-card {
+      flex: 1;
+      background: white;
+      border-radius: 48px;
+      padding: 30px;
+      box-shadow: 0 30px 45px rgba(0,0,0,0.15);
+      text-align: center;
+      animation: diceRollShake 0.7s cubic-bezier(0.34, 1.3, 0.6, 1);
+      transition: transform 0.3s;
+    }
+    .hero-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 35px 55px rgba(255,107,107,0.3);
+    }
+    @keyframes diceRollShake {
+      0% { transform: rotateX(0deg) rotateY(0deg) scale(0.8); opacity: 0; }
+      30% { transform: rotateX(180deg) rotateY(60deg) scale(1.05); }
+      100% { transform: rotateX(360deg) rotateY(0deg) scale(1); opacity: 1; }
+    }
+    .hero-card img {
+      width: 100%;
+      max-width: 200px;
+      border-radius: 32px;
+      box-shadow: 0 15px 25px rgba(0,0,0,0.1);
+      margin-bottom: 15px;
+    }
+    .hero-card h3 {
+      font-size: 1.8rem;
+      color: #ff6b6b;
+      margin: 10px 0;
+    }
+    .order-btn {
+      background: linear-gradient(95deg, #ff6b6b, #ff8e53);
+      border: none;
+      padding: 14px 32px;
+      border-radius: 60px;
+      color: white;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 5px 15px rgba(255,107,107,0.4);
+    }
+    .order-btn:hover { transform: scale(1.05); }
+    .order-btn:active { transform: scale(0.96); }
+
+    /* ========== UNIFORM CARD SIZES ========== */
+    .product-card, .cake-item, .recipe-card, .feature-item {
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.6, 1.1);
+      cursor: pointer;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      width: 280px;
+      min-height: 390px;
+      display: flex;
+      flex-direction: column;
+      background: white;
+    }
+    .product-card { background: linear-gradient(145deg, #fff9f0, #fff0e0); }
+    .cake-item { background: linear-gradient(135deg, #ffe8f0, #ffe0ea); }
+    .recipe-card { background: linear-gradient(145deg, #f0fff4, #e0ffe8); }
+    .feature-item { background: linear-gradient(145deg, #fff0e8, #ffe0d8); width: 240px; min-height: 220px; justify-content: center; align-items: center; text-align: center; padding: 28px; }
+
+    .testimonials-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 20px;
+    }
+    .testimonial-card {
+      background: linear-gradient(135deg, #f0f0ff, #e8e8ff);
+      width: 550px;
+      max-width: 90%;
+      min-height: auto;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      padding: 28px 32px;
+      gap: 25px;
+      border-radius: 48px;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.6, 1.1);
+      cursor: pointer;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 30px 45px -8px rgba(255, 100, 100, 0.4);
+      animation: cardShakeEffect 0.45s ease-in-out;
+    }
+    @keyframes cardShakeEffect {
+      0% { transform: translateY(-8px) rotate(0deg);}
+      25% { transform: translateY(-8px) rotate(1.5deg);}
+      75% { transform: translateY(-8px) rotate(-1.2deg);}
+      100% { transform: translateY(-8px) rotate(0deg);}
+    }
+    .testimonial-card img {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ffb347;
+    }
+    .testimonial-card p { font-style: italic; margin-bottom: 8px; font-size: 1rem; line-height: 1.5; }
+    .testimonial-card strong { color: #ff6b6b; }
+    .stars { color: #ffb347; margin: 8px 0 0; font-size: 1rem; letter-spacing: 2px; }
+
+    .product-card:hover, .cake-item:hover, .recipe-card:hover, .feature-item:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 30px 45px -8px rgba(255, 100, 100, 0.4);
+      animation: cardShakeEffect 0.45s ease-in-out;
+    }
+
+    .product-card img, .cake-item img, .recipe-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: 0.4s;
+    }
+    .product-card:hover img, .cake-item:hover img, .recipe-card:hover img { transform: scale(1.05); }
+    .product-card h3, .cake-item h3, .recipe-card h3 { margin: 16px 16px 5px; font-size: 1.2rem; }
+    .product-card p, .cake-item p, .recipe-card p { padding: 0 16px; font-size: 0.85rem; color: #5e3a2e; flex-grow: 1; }
+    .price { font-weight: 800; color: #ff6b6b; margin: 12px 16px; font-size: 1.2rem; }
+    .add-cart {
+      background: #ff6b6b;
+      border: none;
+      color: white;
+      width: calc(100% - 32px);
+      margin: 0 16px 20px;
+      padding: 10px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .add-cart:hover { background: #ff8e53; transform: scale(1.02); }
+
+    .section { padding: 70px 24px; text-align: center; }
+    .section-title {
+      font-size: 2.4rem;
+      margin-bottom: 40px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ff6b6b, #ffb347);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      display: inline-block;
+      position: relative;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 20%;
+      width: 60%;
+      height: 3px;
+      background: linear-gradient(90deg, #ff6b6b, #ffb347);
+      border-radius: 5px;
+    }
+    .card-grid, .cake-row, .recipes-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    /* ========== MASTERCLASS BANNER ========== */
+    .masterclass-banner {
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1556911220-e15b29be8c8f?q=80&w=1200') center/cover no-repeat;
+      background-attachment: fixed;
+      padding: 160px 20px;
+      margin: 60px 0;
+      text-align: center;
+      color: white;
+      box-shadow: inset 0 0 80px rgba(0,0,0,0.5), 0 25px 45px -8px black;
+      border-top: 4px solid #ffb347;
+      border-bottom: 4px solid #ffb347;
+    }
+    .class-time {
+      font-size: 1.8rem;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(12px);
+      display: inline-block;
+      padding: 16px 32px;
+      border-radius: 80px;
+      margin: 25px 0;
+      font-weight: bold;
+      box-shadow: 0 0 25px #ffb347;
+      border: 1px solid #ffb347;
+    }
+    .join-btn {
+      background: linear-gradient(95deg, #ff6b6b, #ff8e53);
+      border: none;
+      padding: 16px 48px;
+      font-size: 1.3rem;
+      border-radius: 60px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+      color: white;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    }
+    .join-btn:hover { transform: scale(1.05); }
+
+    /* ========== YOUTUBE THUMBNAIL SECTION (NO IFRAME ERROR) ========== */
+    .video-section {
+      background: linear-gradient(135deg, #ffe6f0, #ffede0);
+      padding: 50px 30px;
+      border-radius: 60px;
+      margin: 30px auto;
+      max-width: 1100px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.1);
+    }
+    .youtube-thumbnail-container {
+      position: relative;
+      cursor: pointer;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+      background: #000;
+    }
+    .youtube-thumbnail-container:hover {
+      transform: scale(1.02);
+    }
+    .youtube-thumbnail-container img {
+      width: 100%;
+      display: block;
+      transition: 0.3s;
+    }
+    .play-button-overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 107, 107, 0.9);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    }
+    .play-button-overlay i {
+      font-size: 40px;
+      color: white;
+      margin-left: 5px;
+    }
+    .youtube-thumbnail-container:hover .play-button-overlay {
+      transform: translate(-50%, -50%) scale(1.1);
+      background: #ff6b6b;
+    }
+    .video-description {
+      text-align: center;
+      margin-top: 20px;
+      font-weight: 500;
+    }
+    .video-description i {
+      color: #ff0000;
+      margin-right: 8px;
+    }
+
+    /* ========== OUR SWEET STORY SECTION - CENTERED & VISIBLE ========== */
+    .sweet-story-section {
+      background: linear-gradient(145deg, #fff5f0, #ffe8e0);
+      padding: 80px 30px;
+      margin: 40px auto;
+      text-align: center;
+    }
+    .story-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      align-items: center;
+      justify-content: center;
+    }
+    .story-image {
+      flex: 1;
+      min-width: 280px;
+      border-radius: 48px;
+      overflow: hidden;
+      box-shadow: 0 25px 40px rgba(0,0,0,0.15);
+    }
+    .story-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: 0.5s;
+    }
+    .story-image:hover img { transform: scale(1.03); }
+    .story-content {
+      flex: 1.2;
+      text-align: left;
+      padding: 20px;
+    }
+    .story-content h3 {
+      font-size: 2.2rem;
+      color: #ff6b6b;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .story-content p {
+      line-height: 1.8;
+      margin-bottom: 20px;
+      color: #4a3024;
+      font-size: 1.05rem;
+    }
+    .story-highlight {
+      background: linear-gradient(95deg, #fff0e0, #ffe0d0);
+      padding: 20px 25px;
+      border-radius: 32px;
+      margin: 25px 0;
+      border-left: 5px solid #ff6b6b;
+    }
+    .story-stats {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+    .story-stat {
+      background: white;
+      padding: 15px 25px;
+      border-radius: 28px;
+      text-align: center;
+      flex: 1;
+      min-width: 100px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s;
+    }
+    .story-stat:hover { transform: translateY(-5px); }
+    .story-stat i { font-size: 2rem; color: #ff8e53; margin-bottom: 8px; display: block; }
+    .story-stat h4 { font-size: 1.5rem; color: #ff6b6b; }
+    
+    /* Footer */
+    .footer-about {
+      background: linear-gradient(135deg, #2c1810, #3d2a1f);
+      color: #ffe0d4;
+      padding: 50px 30px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      justify-content: space-between;
+      margin-top: 50px;
+    }
+    .footer-col a { color: #ffb99a; text-decoration: none; display: block; margin: 8px 0; transition: 0.2s; }
+    .footer-col a:hover { color: #ffb347; transform: translateX(5px); display: inline-block; }
+    .blog-preview {
+      display: flex;
+      gap: 12px;
+      margin: 12px 0;
+      align-items: center;
+      background: rgba(255,255,255,0.1);
+      padding: 8px 12px;
+      border-radius: 28px;
+      transition: 0.3s;
+    }
+    .blog-preview:hover { background: rgba(255,255,255,0.2); transform: translateX(5px); }
+    .blog-preview img { width: 50px; height: 50px; border-radius: 16px; object-fit: cover; }
+    .copyright { text-align: center; background: #1f1410; padding: 20px; color: #ffcbb8; }
+    .cart-toast {
+      position: fixed;
+      bottom: 20px;
+      left: 20px;
+      background: #ff6b6b;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 60px;
+      z-index: 1200;
+      animation: fadeSlide 0.3s;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateX(-30px);}
+      to { opacity: 1; transform: translateX(0);}
+    }
+    input, textarea {
+      background: white;
+      border: 1px solid #ffb347;
+      border-radius: 60px;
+      padding: 12px 18px;
+      width: 100%;
+      font-family: inherit;
+    }
+    textarea { border-radius: 28px; resize: vertical; }
+    
+    /* ========== IMPROVED MOBILE VIEW ========== */
+    @media (max-width: 768px) {
+      .hero-text h1 { font-size: 2rem; }
+      .hero { padding: 60px 20px; min-height: auto; flex-direction: column; text-align: center; }
+      .masterclass-banner h2 { font-size: 1.6rem; }
+      .class-time { font-size: 1rem; padding: 10px 16px; }
+      .masterclass-banner { padding: 80px 20px; background-attachment: scroll; }
+      .testimonial-card { width: 95%; flex-direction: column; text-align: center; padding: 20px; }
+      .testimonial-card img { width: 60px; height: 60px; }
+      .product-card, .cake-item, .recipe-card { width: 90%; max-width: 280px; min-height: 360px; }
+      .section-title { font-size: 1.8rem; }
+      .section { padding: 40px 16px; }
+      .story-container { flex-direction: column; }
+      .story-content { text-align: center; padding: 10px; }
+      .story-content h3 { font-size: 1.6rem; justify-content: center; flex-wrap: wrap; }
+      .story-highlight { text-align: center; }
+      .story-stats { justify-content: center; }
+      .story-stat { min-width: 120px; }
+      .story-image { max-width: 90%; margin: 0 auto; }
+      .footer-about { flex-direction: column; text-align: center; gap: 30px; }
+      .blog-preview { justify-content: center; }
+      .footer-col a { text-align: center; }
+      .play-button-overlay { width: 55px; height: 55px; }
+      .play-button-overlay i { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo" onclick="navigateTo('home')"><i class="fas fa-crown"></i> SweetBloom</div>
+  <div class="hamburger" id="hamburgerBtn"><i class="fas fa-bars"></i></div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" data-page="home" class="nav-link active-nav">Home</a></li>
+    <li><a href="#" data-page="shop" class="nav-link">Shop</a></li>
+    <li><a href="#" data-page="recipes" class="nav-link">Recipes</a></li>
+    <li><a href="#" data-page="features" class="nav-link">Features</a></li>
+    <li><a href="#" data-page="contact" class="nav-link">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="home-page" class="page active-page">
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Fresh Strawberry Cupcakes & <br>Sweet Celebrations </h1>
+      <p>Handcrafted with love, real strawberries, and creamy frosting. Every bite is pure joy!</p>
+      <button class="order-btn" onclick="navigateTo('shop')"> Shop Strawberry Cupcakes </button>
+    </div>
+    <div class="hero-card">
+      <img src="https://tse1.explicit.bing.net/th/id/OIP.EZsYkHs_8igaOKowRhcCcwHaLG?w=683&h=1024&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Fresh Strawberry Cupcakes">
+      <h3>Strawberry Cupcakes</h3>
+      <p>Fresh strawberry frosting • Moist vanilla sponge • Rainbow sprinkles</p><br>
+      <button class="order-btn" onclick="quickAdd('Strawberry Cupcakes')">Order Now →</button>
+    </div>
+  </div>
+
+  <!-- Products Section -->
+  <div class="section">
+    <h2 class="section-title"> Our Sweet Collection</h2>
+    <div class="card-grid">
+      <div class="product-card"><img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?q=80&w=800"><h3>Rainbow Cupcake</h3><p>Colorful vanilla layers with buttercream frosting</p><div class="price">$4.99</div><button class="add-cart" onclick="addToCart('Rainbow Cupcake')">Add to Cart</button></div>
+      <div class="product-card"><img src="https://i.pinimg.com/originals/5d/55/7c/5d557cb16a7dfed7ecf1527221f5e99b.jpg"><h3>Red Velvet Rose</h3><p>Cream cheese frosting, elegant design</p><div class="price">$5.49</div><button class="add-cart" onclick="addToCart('Red Velvet Rose')">Add to Cart</button></div>
+      <div class="product-card"><img src="https://images.unsplash.com/photo-1571115177098-24ec42ed204d?q=80&w=800"><h3>Lemon Meringue</h3><p>Tangy lemon curd, toasted meringue</p><div class="price">$5.99</div><button class="add-cart" onclick="addToCart('Lemon Meringue')">Add to Cart</button></div>
+      <div class="product-card"><img src="https://everydaydishes.com/wp-content/uploads/2015/03/salted-caramel-chocolate-cupcakes-everydaydishes_com-H2.jpg"><h3>Choco Lava</h3><p>Molten chocolate core, rich ganache</p><div class="price">$6.49</div><button class="add-cart" onclick="addToCart('Choco Lava')">Add to Cart</button></div>
+    </div>
+  </div>
+
+  <!-- Cake Row -->
+  <div class="section" style="padding-top:0">
+    <h2 class="section-title">Signature Cakes</h2>
+    <div class="cake-row">
+      <div class="cake-item"><img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=800"><h3>Black Forest</h3><p>Cherries, chocolate & whipped cream</p><div class="price">$32.99</div><button class="add-cart" onclick="addToCart('Black Forest')">Add to Cart</button></div>
+      <div class="cake-item"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=800"><h3>Chocolate Truffle</h3><p>Rich chocolate ganache layers</p><div class="price">$35.99</div><button class="add-cart" onclick="addToCart('Chocolate Truffle')">Add to Cart</button></div>
+      <div class="cake-item"><img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?q=80&w=800"><h3>Strawberry Dream</h3><p>Fresh strawberries, cream cheese</p><div class="price">$29.99</div><button class="add-cart" onclick="addToCart('Strawberry Dream')">Add to Cart</button></div>
+    </div>
+  </div>
+
+  <!-- MASTERCLASS BANNER -->
+  <div class="masterclass-banner">
+    <h2> MASTER BAKING CLASS — LEARN FROM EXPERTS </h2>
+    <div class="class-time"> Every Saturday |  10:00 AM – 1:00 PM</div>
+    <p>Hands‑on cake decorating, pastry techniques, and professional tips. Limited seats! </p><br>
+    <button class="join-btn" id="joinClassBtn"> RESERVE YOUR SPOT </button>
+  </div>
+
+  <!-- Recent Recipes -->
+  <div class="section">
+    <h2 class="section-title"> Recent Recipes</h2>
+    <div class="recipes-grid">
+      <div class="recipe-card"><img src="https://elyrecipes.com/wp-content/uploads/2025/02/mini-vanilla-sponge-cake.jpg"><h3>Perfect Vanilla Sponge</h3><div class="stars">★★★★★ (4.9)</div><p>Fluffy, moist & easy to make</p><button class="add-cart" onclick="addToCart('Vanilla Sponge Recipe')">Save Recipe</button></div>
+      <div class="recipe-card"><img src="https://i0.wp.com/ediblecrafts.craftgossip.com/files/2015/09/golden-vanilla-cupcake-with-swiss-buttercream-for-two.jpg?fit=600%2C550&ssl=1"><h3>Swiss Buttercream</h3><div class="stars">★★★★★ (5.0)</div><p>Smooth silky finish for cakes</p><button class="add-cart" onclick="addToCart('Buttercream Recipe')">Save Recipe</button></div>
+      <div class="recipe-card"><img src="https://thumbs.dreamstime.com/b/lemon-drizzle-loaf-cake-homemade-sponge-soft-sugar-icing-286647824.jpg"><h3>Lemon Drizzle Loaf</h3><div class="stars">★★★★☆ (4.8)</div><p>Zesty, fresh & tangy</p><button class="add-cart" onclick="addToCart('Lemon Drizzle Recipe')">Save Recipe</button></div>
+      <div class="recipe-card"><img src="https://cookingwithkendra.net/thumb/1024/fudgy-brownie-cupcakes-with-safe-frosting.webp"><h3>Fudgy Brownies</h3><div class="stars">★★★★★ (5.0)</div><p>Chocolate overload, crispy top</p><button class="add-cart" onclick="addToCart('Brownies Recipe')">Save Recipe</button></div>
+    </div>
+  </div>
+
+  <!-- YouTube Thumbnail Section - Simple & Error Free -->
+  <div class="section">
+    <h2 class="section-title"> Watch Our Baking Magic</h2>
+    <div class="video-section">
+      <div class="youtube-thumbnail-container" onclick="window.open('https://www.youtube.com/watch?v=1ofJcNEv8ho', '_blank')">
+        <img src="https://img.youtube.com/vi/1ofJcNEv8ho/maxresdefault.jpg" alt="Strawberry Cupcake Baking Tutorial - SweetBloom Bakery" onerror="this.src='https://img.youtube.com/vi/1ofJcNEv8ho/hqdefault.jpg'">
+        <div class="play-button-overlay">
+          <i class="fab fa-youtube"></i>
+        </div>
+      </div>
+      <div class="video-description">
+        <i class="fab fa-youtube"></i> <strong> Watch our signature strawberry cupcake tutorial — 2M+ views! </strong><br>
+        <span style="font-size: 0.9rem; color: #ff6b6b;">Click the image to watch on YouTube</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Testimonials -->
+  <div class="section">
+    <h2 class="section-title"> What Our Clients Say</h2>
+    <div class="testimonials-wrapper">
+      <div class="testimonial-card"><img src="https://randomuser.me/api/portraits/women/68.jpg"><div><p>"The strawberry cupcakes are to die for! Beautiful packaging and so fresh. Best bakery in town!"</p><strong>- Meera Sharma</strong><div class="stars"></div></div></div>
+      <div class="testimonial-card"><img src="https://randomuser.me/api/portraits/men/32.jpg"><div><p>"Joined the baking class and it was amazing. Learned so many techniques. Highly recommend!"</p><strong>- Rohan Kapoor</strong><div class="stars"></div></div></div>
+      <div class="testimonial-card"><img src="https://randomuser.me/api/portraits/women/45.jpg"><div><p>"Best cakes in town! The rainbow cake was a showstopper at my daughter's birthday!"</p><strong>- Priya K.</strong><div class="stars"></div></div></div>
+    </div>
+  </div>
+
+  <!-- ========== OUR SWEET STORY SECTION - FULLY VISIBLE ========== -->
+  <div class="sweet-story-section" id="our-story">
+    <h2 class="section-title"> Our Sweet Story</h2>
+    <div class="story-container">
+      <div class="story-image">
+        <img src="https://static.vecteezy.com/system/resources/previews/036/053/459/non_2x/ai-generated-cartoon-birthday-cake-transparent-background-free-png.png" alt="Our Bakery Story">
+      </div>
+      <div class="story-content">
+        <h3><i class="fas fa-heart" style="color:#ff6b6b;"></i> SweetBloom Bakery <i class="fas fa-crown"></i></h3>
+        <p>Founded in 2018 by master pâtissier Elena Rodriguez, SweetBloom Bakery has grown from a small home kitchen to one of the most beloved artisanal bakeries in the city. Our mission is simple: <strong>to spread happiness through beautiful, delicious bakes made with love and the finest ingredients.</strong></p>
+        
+        <div class="story-highlight">
+          <i class="fas fa-quote-left" style="color:#ff8e53; margin-right: 10px;"></i> 
+          Every cake tells a story — from birthday celebrations to wedding anniversaries, we pour our hearts into every layer, every swirl of frosting, and every sprinkle.
+        </div>
+        
+        <p>We source organic flour, farm-fresh eggs, and real fruit purees. No artificial preservatives, no shortcuts. Just pure baking magic. Our signature strawberry cupcakes have won the "Best Dessert Award" twice, and our masterclasses have taught over 500 students the art of professional baking.</p>
+        
+        <div class="story-stats">
+          <div class="story-stat"><i class="fas fa-cake-candles"></i><h4>5,000+</h4><p>Cakes Delivered</p></div>
+          <div class="story-stat"><i class="fas fa-chalkboard-user"></i><h4>120+</h4><p>Classes Held</p></div>
+          <div class="story-stat"><i class="fas fa-star"></i><h4>4.9 </h4><p>Customer Rating</p></div>
+          <div class="story-stat"><i class="fas fa-smile"></i><h4>8,000+</h4><p>Happy Clients</p></div>
+        </div>
+        
+        <p><strong>Ready to taste the magic?</strong> Whether you need a custom cake for a special occasion or want to learn baking from experts, we're here for you. Let's make something sweet together! </p>
+        
+        <button class="order-btn" onclick="navigateTo('contact')" style="margin-top: 15px;">Contact Us Today →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-about">
+    <div class="footer-col"><h3><i class="fas fa-crown"></i> SweetBloom Bakery</h3><br><p>221B Baker Street, New York<br><br> +1 (555) 987-1234<br><br> hello@sweetbloom.com</p><div style="margin-top: 15px;"><i class="fab fa-instagram" style="font-size: 1.5rem; margin-right: 12px;"></i> <i class="fab fa-facebook" style="font-size: 1.5rem; margin-right: 12px;"></i> <i class="fab fa-pinterest" style="font-size: 1.5rem;"></i></div></div>
+    <div class="footer-col"><h3><i class="fas fa-newspaper"></i> From the Blog</h3><div class="blog-preview"><img src="https://thumbs.dreamstime.com/z/cartoon-cute-teddy-bear-cupcake-isolated-background-watercolor-hand-drawn-illustration-valentine-s-day-card-cartoon-cute-298646648.jpg"><span>5 Tips for Perfect Cupcakes</span></div><div class="blog-preview"><img src="https://tse3.mm.bing.net/th/id/OIP.s3LDv30RyOKclzS1b9ll_QHaH5?w=1500&h=1600&rs=1&pid=ImgDetMain&o=7&rm=3"><span>Wedding Cake Trends 2026</span></div><div class="blog-preview"><img src="https://i.etsystatic.com/35603624/r/il/e017e8/5916979758/il_794xN.5916979758_g3ha.jpg"><span>How to Store Cakes</span></div></div>
+    <div class="footer-col"><h3><i class="fas fa-link"></i> Quick Links</h3><a href="#" onclick="navigateTo('shop');return false;"><i class="fas fa-shopping-cart"></i> Shop</a><a href="#" onclick="navigateTo('recipes');return false;"><i class="fas fa-book"></i> Recipes</a><a href="#" onclick="navigateTo('features');return false;"><i class="fas fa-star"></i> Features</a><a href="#" onclick="navigateTo('contact');return false;"><i class="fas fa-envelope"></i> Contact</a></div>
+  </div>
+  <div class="copyright"><p>© 2026 SweetBloom Bakery — handmade with love  | All rights reserved</p></div>
+</div>
+
+<!-- Other Pages -->
+<div id="shop-page" class="page"><div class="section"><h2 class="section-title"> Our Shop</h2><div class="card-grid" id="shopGrid"></div></div></div>
+<div id="recipes-page" class="page"><div class="section"><h2 class="section-title">Recipe Book</h2><div class="recipes-grid" id="recipesFullGrid"></div></div></div>
+<div id="features-page" class="page"><div class="section"><h2 class="section-title"> Why Choose Us</h2><div style="display:flex;flex-wrap:wrap;gap:30px;justify-content:center;"><div class="feature-item"><i class="fas fa-award" style="font-size:2.5rem;color:#ff6b6b;"></i><h3>Premium Quality</h3><p>100% fresh ingredients</p></div><div class="feature-item"><i class="fas fa-truck-fast" style="font-size:2.5rem;color:#ff8e53;"></i><h3>Free Delivery</h3><p>On orders over $25</p></div><div class="feature-item"><i class="fas fa-chalkboard-user" style="font-size:2.5rem;color:#ffb347;"></i><h3>Expert Classes</h3><p>Learn from pros</p></div><div class="feature-item"><i class="fas fa-heart" style="font-size:2.5rem;color:#ff6b6b;"></i><h3>Made with Love</h3><p>Homemade taste</p></div></div></div></div>
+<div id="contact-page" class="page"><div class="section"><h2 class="section-title"> Contact Us</h2><div style="max-width:500px;margin:auto;background:white;padding:32px;border-radius:48px;box-shadow:0 15px 30px rgba(0,0,0,0.1);"><input type="text" id="contactName" placeholder="Your Name"><input type="email" id="contactEmail" placeholder="Email"><textarea rows="4" placeholder="Your Message"></textarea><button id="sendMsgBtn" class="order-btn" style="width:100%;">Send Message</button></div></div></div>
+
+<script>
+  function navigateTo(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+    document.getElementById(`${pageId}-page`).classList.add('active-page');
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.remove('active-nav');
+      if(link.getAttribute('data-page') === pageId) link.classList.add('active-nav');
+    });
+    if(window.innerWidth <= 820) document.getElementById('navLinks').classList.remove('show');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', (e) => { e.preventDefault(); navigateTo(link.getAttribute('data-page')); });
+  });
+  document.getElementById('hamburgerBtn')?.addEventListener('click', () => document.getElementById('navLinks').classList.toggle('show'));
+
+  function addToCart(item) { 
+    let toast = document.createElement('div'); 
+    toast.className = 'cart-toast'; 
+    toast.innerText = ` ${item} added to cart!`; 
+    document.body.appendChild(toast); 
+    setTimeout(() => toast.remove(), 1800); 
+  }
+  function quickAdd(item) { addToCart(item); }
+
+  // Shop & Recipes data
+  const shopItems = [
+    { name: "Rainbow Cake", price: "$32", img: "https://static.vecteezy.com/system/resources/previews/024/821/945/original/cupcake-cute-cartoon-isolated-on-transparent-background-ai-generated-digital-illustration-png.png" },
+    { name: "Strawberry Cake", price: "$28", img: "https://images.unsplash.com/photo-1550617931-e17a7b81d6a3?q=80&w=800" },
+    { name: "Chocolate Dream", price: "$35", img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=800" },
+    { name: "Red Velvet", price: "$30", img: "https://images.unsplash.com/photo-1559616738-4c6a5bf0f2e2?q=80&w=800" }
+  ];
+  function loadShop() { 
+    const container = document.getElementById('shopGrid'); 
+    if(container) container.innerHTML = shopItems.map(item => `<div class="product-card"><img src="${item.img}"><h3>${item.name}</h3><p>Delicious freshly baked cake</p><div class="price">${item.price}</div><button class="add-cart" onclick="addToCart('${item.name}')">Add to Cart</button></div>`).join(''); 
+  }
+  
+  const recipesFull = [
+    { name: "Vanilla Cake", stars: "", img: "https://images.unsplash.com/photo-1587668178277-295251f900ce?q=80&w=800" },
+    { name: "Chocolate Mousse", stars: "", img: "https://images.unsplash.com/photo-1551119097-0fd5b3b6adf2?q=80&w=800" },
+    { name: "Fruit Tart", stars: "", img: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?q=80&w=800" },
+    { name: "Cupcake Heaven", stars: "", img: "https://images.unsplash.com/photo-1550617931-e17a7b81d6a3?q=80&w=800" }
+  ];
+  function loadRecipesFull() { 
+    const container = document.getElementById('recipesFullGrid'); 
+    if(container) container.innerHTML = recipesFull.map(r => `<div class="recipe-card"><img src="${r.img}"><h3>${r.name}</h3><div class="stars">${r.stars}</div><p>Easy step-by-step recipe</p><button class="add-cart" onclick="addToCart('${r.name} Recipe')">Save Recipe</button></div>`).join(''); 
+  }
+  
+  document.getElementById('joinClassBtn')?.addEventListener('click', () => alert("🎉 You're registered for the Master Baking Class! We'll send class details via email. See you there!"));
+  document.getElementById('sendMsgBtn')?.addEventListener('click', () => { 
+    const name = document.getElementById('contactName')?.value || 'Guest'; 
+    alert(` Thank you ${name}! Our team will reply within 24 hours. `); 
+  });
+  
+  loadShop(); 
+  loadRecipesFull();
+</script>
+</body>
+</html>
